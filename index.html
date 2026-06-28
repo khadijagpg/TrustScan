@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TrustScan</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/jsqr/dist/jsQR.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>TrustScan</h1>
+
+    <h2>Smart QR Code Safety Analyzer</h2>
+
+    <p>
+        Scan a QR code or paste a URL to check whether it is safe before opening it.
+    </p>
+
+    <input type="file" id="qrFile" accept="image/*">
+    <p><b>OR</b></p>
+
+<button onclick="startScanner()">📷 Scan QR Using Camera</button>
+
+<div id="reader" style="width:100%; margin-top:20px;"></div>
+
+    <br><br>
+
+    <p><b>OR</b></p>
+
+    <input type="text" id="urlInput" placeholder="Paste QR URL here">
+
+    <br><br>
+
+    <button onclick="analyzeURL()">Analyze</button>
+
+    <div id="result">
+
+    <h3>Result will appear here</h3>
+
+    <div id="riskBarContainer">
+        <div id="riskBar"></div>
+    </div>
+
+</div>
+    <canvas id="canvas" style="display:none;"></canvas>
+
+</div>
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

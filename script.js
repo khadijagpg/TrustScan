@@ -26,6 +26,27 @@ function analyzeURL() {
         score -= 15;
         issues.push("⚠️ URL is unusually long.");
     }
+    // Check for @ symbol
+if (url.includes("@")) {
+    score -= 20;
+    issues.push("⚠️ URL contains '@' symbol.");
+}
+
+// Check for IP address
+if (/https?:\/\/\d+\.\d+\.\d+\.\d+/.test(url)) {
+    score -= 25;
+    issues.push("⚠️ URL uses an IP address.");
+}
+
+// Check URL shorteners
+let shorteners = ["bit.ly", "tinyurl", "t.co", "rb.gy"];
+
+for (let site of shorteners) {
+    if (url.includes(site)) {
+        score -= 15;
+        issues.push("⚠️ Shortened URL detected.");
+    }
+}
 
     // Final status
     let status = "";

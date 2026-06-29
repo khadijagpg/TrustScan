@@ -8,28 +8,46 @@
 
 <body>
 
-<div class="container">
+<section class="hero">
 
-    <h1>TrustScan</h1>
-
-    <h2>Smart QR Code Safety Analyzer</h2>
+    <h1>🛡 TrustScan Safety First</h1>
 
     <p>
-        Scan a QR code or paste a URL to check whether it is safe before opening it.
+        Scan a QR code or paste a URL to check whether it's safe before you open it.
     </p>
 
+    <button onclick="document.getElementById('analyzer').scrollIntoView({behavior:'smooth'})">
+        Protect Now
+    </button>
+
+    <marquee>
+        SECURE ANALYSIS • RISK MITIGATION • SMART QR SCANNING • URL SAFETY CHECKS
+    </marquee>
+
+</section>
+<section id="analyzer" class="container">
+
+    <h2>Safety Analyzer</h2>
+
+    <h3>📷 Camera Scan</h3>
+    <button onclick="startScanner()">Start Camera</button>
+
+    <div id="reader" style="width:100%; margin-top:20px;"></div>
+
+    <br>
+
+    <h3>📁 File Upload</h3>
+
     <input type="file" id="qrFile" accept="image/*">
-    <p><b>OR</b></p>
-
-<button onclick="startScanner()">📷 Scan QR Using Camera</button>
-
-<div id="reader" style="width:100%; margin-top:20px;"></div>
 
     <br><br>
 
-    <p><b>OR</b></p>
+    <h3>🔗 URL Check</h3>
 
-    <input type="text" id="urlInput" placeholder="Paste QR URL here">
+    <input
+        type="text"
+        id="urlInput"
+        placeholder="Paste QR URL here">
 
     <br><br>
 
@@ -39,16 +57,107 @@
 
     <h3>Result will appear here</h3>
 
+    <p id="loading" style="display:none;color:#00E5FF;">
+        🔍 Analyzing URL...
+    </p>
+
     <div id="riskBarContainer">
         <div id="riskBar"></div>
     </div>
 
 </div>
+
     <canvas id="canvas" style="display:none;"></canvas>
 
+</section>
+<section class="info">
+
+<h2>How It Works</h2>
+
+<div class="card">
+
+<h3>01. Input Analysis</h3>
+
+<p>
+Enter a URL or scan a QR code to initiate the TrustScan safety check.
+</p>
+
 </div>
+
+<div class="card">
+
+<h3>02. Deep Scan</h3>
+
+<p>
+Our advanced engine performs a comprehensive analysis of the link and its behavior.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>03. Safety Report</h3>
+
+<p>
+Receive a detailed safety report with recommendations to keep you protected.
+</p>
+
+</div>
+
+</section>
+<section class="info">
+
+<h2>Features</h2>
+
+<div class="card">
+
+<h3>⚡ Real-time Logic</h3>
+
+<p>
+Our engine processes QR codes instantly, delivering fast and reliable safety insights.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>💻 HTML/JS Analysis</h3>
+
+<p>
+We parse and analyze the underlying code of any URL to detect hidden threats.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📊 Risk Reports</h3>
+
+<p>
+Receive detailed, professional reports with visual risk scores and clear guidance.
+</p>
+
+</div>
+
+</section>
+<section class="info">
+
+<h2>Safety Protocol</h2>
+
+<ul>
+
+<li>✔ Scan QR codes only from trusted sources to avoid phishing and malicious redirects.</li>
+
+<li>✔ Verify the legitimacy of any website before entering personal or payment details.</li>
+
+<li>✔ Never click suspicious links in emails or messages, even if they look urgent.</li>
+
+<li>✔ Use TrustScan's safety analyzer to evaluate URLs and QR codes before opening them.</li>
+
+</ul>
+
+</section>
 <script src="https://unpkg.com/html5-qrcode"></script>
 <script src="script.js"></script>
-
 </body>
 </html>
